@@ -4,7 +4,7 @@ import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Configuration
 @ComponentScan({"uk.gov.hmcts.reform.em.test.**",
@@ -14,8 +14,8 @@ import org.springframework.web.client.RestTemplate;
 public class EmTestConfig {
 
     @Bean
-    RestTemplate restTemplate() {
-        return new RestTemplate();
+    RestClient restClient() {
+        return RestClient.create();
     }
 
 }
